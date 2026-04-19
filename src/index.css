@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-color: #f4f7fb;
+  --surface-color: #ffffff;
+  --surface-lighter: #eef3f8;
+  --primary-color: #00d2ff;
+  --primary-glow: rgba(0, 210, 255, 0.4);
+  --secondary-color: #4f46e5;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
+  --border-color: rgba(15, 23, 42, 0.12);
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --sidebar-width: 260px;
+  --topbar-height: 70px;
+
+  font-family: 'Source Sans 3', system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background-color: var(--bg-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #f4f7fb;
+  padding-bottom: 40px;
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.glow-shadow {
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Transitions */
+.page-transition {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility for card layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Keep headings clean and legible */
+.glowing-heading {
+  color: var(--text-primary);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+  display: inline;
+}
+
+/* --- Premium Animations & Glow Effects --- */
+
+/* Floating Element Animation */
+.animate-float {
+  animation: none;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Pulsing Status Dot */
+.status-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background-color: var(--success-color);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--success-color);
+  animation: ping 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Button Shimmer Effect */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--primary-color) 8%, white);
+  border: 1px solid var(--primary-color);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.btn-shimmer::before {
+  content: none;
+}
+
+.btn-shimmer:hover {
+  box-shadow: 0 2px 8px var(--primary-glow);
+  transform: translateY(-1px);
+}
+
+/* --- Print / Prescription Styles --- */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .no-print, button, .sidebar-spacer, .glass, .card-glow, .border-spin-premium {
+    display: none !important;
+  }
+
+  /* Show only the prescription content */
+  .prescription-only {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    padding: 2.54cm !important; /* 1 inch margins */
+    background: white !important;
+    color: black !important;
+  }
+
+  .page-transition, main, #root {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .glowing-heading {
+    color: black !important;
+    -webkit-text-fill-color: black !important;
+    background: none !important;
+    animation: none !important;
+    font-size: 24pt !important;
+  }
+}
+
+.prescription-only {
+  display: none;
+}
+
+/* Card Glow Border (Realistic/Subtle) */
+.card-glow {
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.card-glow:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+  transform: translateY(-1px);
+  border-color: var(--border-color);
+}
+
+/* --- Advanced Premium Animations (Internet Inspired) --- */
+
+/* 1. Animated Gradient Mesh Background */
+.bg-mesh-animated {
+  background: transparent;
+  animation: none;
+}
+
+/* 2. Ambient Edge Glow (Realistic Premium) */
+.border-spin-premium {
+  position: relative;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.2s ease;
+  z-index: 1;
+}
+
+.border-spin-premium::before {
+  content: none;
+}
+
+.border-spin-premium:hover {
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+/* 3. Neon Text Glitch / Pulse */
+.text-neon-pulse {
+  color: var(--text-primary);
+  text-shadow: none;
+  animation: none;
+}
+
+/* 4. Hover Lift & Glow Strong */
+.hover-lift-glow {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  border-color: var(--border-color);
+  z-index: 10;
+}
+
+/* --- Vital Card Animated Edge Glow (from screenshot) --- */
+.vital-card-edge-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.vital-card-edge-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-color, var(--primary-color));
+  box-shadow: none;
+  z-index: 2;
+  animation: none;
+}
+
+.vital-card-edge-glow::after {
+  content: none;
+}
